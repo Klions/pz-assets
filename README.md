@@ -8,26 +8,26 @@ As imagens são servidas pelo [jsDelivr](https://www.jsdelivr.com/), uma CDN gra
 https://cdn.jsdelivr.net/gh/Klions/pz-assets@main/<ModId>/<língua>/<arquivo>
 ```
 
-Exemplo: https://cdn.jsdelivr.net/gh/Klions/pz-assets@main/SmartAnimalWaste/en/banner.gif
+Exemplo: https://cdn.jsdelivr.net/gh/Klions/pz-assets@main/SmartAnimalWaste/en/cover.gif
 
 ## Organização
 
 ```
 <ModId>/            uma pasta por mod, com o mesmo nome do id do mod.info
   en/               imagens da descrição em inglês
-  pt/               imagens da descrição em português
   preview.gif       miniatura animada da Oficina (512x512, até 1 MB)
-SmartFarm/          logo da coleção SmartFarm (mods de fazenda automática)
-  SmartFarm-White.png   para fundo escuro
-  SmartFarm-Black.png   para fundo claro
+SmartFarm/          o que é comum à coleção Smart Farm (mods de fazenda automática)
+  en/cycle.gif          a volta entre os três mods
+  kofi.png              botão do Ko-fi
+  SmartFarm-White.png   logo para fundo escuro
+  SmartFarm-Black.png   logo para fundo claro
 ```
-
-Os mods da coleção SmartFarm levam o logo num canto livre de cada imagem, discreto, no branco ou no preto conforme o fundo.
 
 ## Regras
 
 - Só imagens (PNG, GIF, JPG). Nada de código, arquivos de trabalho (.psd, .kra) ou vídeos.
-- As imagens são geradas e enviadas pela ferramenta do repositório de cada mod. No Smart Animal Waste: `python tools/make_steam_art.py` gera e `python tools/publish_steam_images.py` copia para cá, faz commit e push, limpa o cache do jsDelivr dos arquivos alterados, confere cada link e troca os links na descrição.
+- As imagens são geradas e enviadas pela ferramenta do repositório de cada mod. Nos mods da coleção Smart Farm: `python tools/steam_scenes.py` grava as cenas e `python tools/publish_steam_images.py` copia para cá, faz commit e push, confere cada link e limpa o cache do jsDelivr do que mudou.
 - Mesmo nome com imagem nova exige limpar o cache do jsDelivr: `https://purge.jsdelivr.net/gh/Klions/pz-assets@main/<caminho>` (a ferramenta faz isso sozinha).
 - A descrição da Steam tem limite de 8.000 caracteres, e cada link conta: nomes de pasta e de arquivo curtos.
-- Não apague nem renomeie imagens já publicadas: a página da Steam de uma versão antiga continua apontando para elas.
+- Só apague uma imagem depois que nenhuma página no ar usar mais o link dela (`publish_steam_images.py --limpar` confere isso na Steam).
+- O repositório não pode passar de 50 MB, que é o que o jsDelivr serve.
